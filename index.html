@@ -113,6 +113,8 @@ h3{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 .tab{background:none;border:0;color:var(--muted);font:600 12.5px var(--body);padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 .tab svg{width:22px;height:22px}
 .tab[aria-selected="true"]{color:var(--palm)}
+.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+.steps li{margin:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:30}
 @media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:fade .18s ease-out}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
@@ -125,7 +127,7 @@ h3{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
     <div class="hero-text">
       <div class="eyebrow">IslandWalk · Venice, FL</div>
       <h1>Venice Vadini Villa</h1>
-      <p>13852 Vadini St · Quick essentials for the family</p>
+      <p>13852 Vadini St</p>
     </div>
   </section>
 
@@ -169,11 +171,30 @@ h3{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
       </div>
     </div>
 
-    <h3>More</h3>
-    <div class="quick">
-      <a class="card" href="#services" data-go="services"><b>Service pros</b><small>AC, pest, landscaping, TV, utilities</small></a>
-      <a class="card" href="#local" data-go="local"><b>Local</b><small>Events, live music, parks and food</small></a>
-      <a class="card wide" href="#amenities" data-go="amenities"><b>Amenities</b><small>Pools, courts, clubhouse, dog park: hours and booking rules</small></a>
+    <h3>TV</h3>
+    <div class="card">
+      <a class="link" href="https://docs.google.com/spreadsheets/d/14DebJdYGmq4_4CSsWwjkrQepEA2I24ZKcWFuaNHF3EE/edit?usp=sharing" target="_blank" rel="noopener"><div><b>TV channel lineup</b><small>Channel guide (Google Sheet)</small></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    </div>
+
+    <h3>Share the app</h3>
+    <div class="card">
+      <div class="provider">
+        <div class="cat">App link</div>
+        <div class="meta" style="margin-top:4px"><button class="code" id="appUrl" data-copy="https://briancavoli.github.io/vadini-villa/" style="max-width:100%">briancavoli.github.io/vadini-villa</button></div>
+        <div class="actions">
+          <a class="btn" id="textLink" href="sms:&amp;body=Venice%20Vadini%20Villa%20guide%3A%20https%3A%2F%2Fbriancavoli.github.io%2Fvadini-villa%2F">Text the link</a>
+          <button class="btn ghost" id="shareBtn" hidden>Share…</button>
+        </div>
+      </div>
+      <div class="provider">
+        <div class="cat">Add it to an iPhone</div>
+        <ol class="steps">
+          <li>Open the link in <b>Safari</b>.</li>
+          <li>Tap the <b>Share</b> button (square with an up arrow).</li>
+          <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+          <li>Tap <b>Add</b>. The Vadini Villa icon shows up like an app.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -186,9 +207,9 @@ h3{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
     <div class="card" id="utilities"></div>
   </section>
 
-  <!-- LOCAL -->
-  <section class="view" id="v-local" hidden>
-    <h2>Local</h2>
+  <!-- ACTIVITIES -->
+  <section class="view" id="v-activities" hidden>
+    <h2>Activities</h2>
     <p class="lede">What's happening around Venice and Wellen Park.</p>
     <h3 id="musicHead">Live music at Downtown Wellen Park</h3>
     <div class="card" id="music"></div>
@@ -334,9 +355,11 @@ const icons={
   community:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14c2 .7 3 2.8 3 6"/>',
   amenities:'<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M7 15V5a2 2 0 0 1 4 0M15 15V5a2 2 0 0 0-4 0M7 9h8"/>'
 };
-const tabs=[["home","Home"],["services","Pros"],["local","Local"],["amenities","Amenities"]];
+icons.activities=icons.local;
+const tabs=[["home","Home"],["activities","Activities"],["services","Pros"],["amenities","Amenities"]];
 document.getElementById("tabs").innerHTML=tabs.map(([k,l])=>`<button class="tab" role="tab" data-go="${k}" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg>${l}</button>`).join("");
 function go(k,scroll){
+  if(k==="local")k="activities";
   if(k==="utilities")k="services";
   if(k==="community")k="home";
   if(!tabs.some(t=>t[0]===k))k="home";
@@ -358,6 +381,8 @@ document.addEventListener("click",e=>{
   const done=()=>{b.classList.add("ok");say("Copied "+v);setTimeout(()=>b.classList.remove("ok"),1200)};
   try{navigator.clipboard.writeText(v).then(done,()=>{selectText(b);say("Selected. Tap Copy.")})}catch(err){selectText(b);say("Selected. Tap Copy.")}
 });
+const APP_URL="https://briancavoli.github.io/vadini-villa/";
+if(navigator.share){const sb=document.getElementById("shareBtn");sb.hidden=false;sb.addEventListener("click",()=>{navigator.share({title:"Venice Vadini Villa",text:"Venice Vadini Villa guide",url:APP_URL}).catch(()=>{})})}
 function selectText(el){try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
 </script>
 </body>
